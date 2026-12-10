@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorização TikTok</title>
+<style>body{background:#0b0b0b;color:#e8e2d0;font-family:-apple-system,Helvetica,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.c{max-width:560px;padding:32px;border:1px solid #c9a24a;border-radius:14px;text-align:center}h1{color:#c9a24a;font-size:22px}
+code{display:block;word-break:break-all;background:#1a1a1a;border:1px solid #333;padding:14px;border-radius:8px;margin:18px 0;color:#fff;font-size:15px}
+button{background:#c9a24a;color:#000;border:0;padding:12px 22px;border-radius:8px;font-weight:700;cursor:pointer}</style></head>
+<body><div class="c"><h1>Autorização do TikTok</h1><div id="m"></div></div>
+<script>
+const p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error'),m=document.getElementById('m');
+if(c){m.innerHTML='<p>Copie o código abaixo e cole no GitHub, no campo <b>tiktok_codigo</b> da ação “Postar”.</p><code id="k"></code><button id="b">Copiar código</button><p style="font-size:13px;opacity:.7">O código vale só alguns minutos.</p>';
+document.getElementById('k').textContent=c;document.getElementById('b').onclick=()=>{navigator.clipboard.writeText(c);document.getElementById('b').textContent='Copiado ✓'}}
+else if(e){m.textContent='O TikTok recusou a autorização: '+(p.get('error_description')||e)}
+else{m.textContent='Esta página recebe a autorização do TikTok para o postador do @leoscaldini.'}
+</script></body></html>
